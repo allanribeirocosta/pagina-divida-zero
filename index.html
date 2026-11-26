@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano Dívida Zero 90 Dias | Planilha + guia para sair do vermelho</title>
+<meta name="description" content="Planilha automática + guia passo a passo para descobrir para onde vai seu salário e montar seu plano para sair das dívidas em 90 dias. Acesso imediato por R$27.">
+<meta property="og:title" content="Plano Dívida Zero 90 Dias">
+<meta property="og:description" content="Descubra para onde vai seu salário e monte seu plano para sair do vermelho em 90 dias. Planilha + guia por R$27.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f2a1f; --ink-2:#3d5a4c; --paper:#f6f3ea; --card:#fffdf7;
+  --green:#147a4b; --green-d:#0d5c38; --mint:#d8efe1; --red:#c8432b; --gold:#f2b632;
+  --line:#e3ddcc; --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5.4vw,3.6rem);font-weight:800}
+h2{font-size:clamp(1.7rem,3.8vw,2.6rem);font-weight:800;margin-bottom:.6em}
+h3{font-size:1.25rem;font-weight:600}
+p{color:var(--ink-2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+.narrow{max-width:760px}
+section{padding:84px 0}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);background:var(--mint);padding:6px 12px;border-radius:99px;margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:1.08rem;padding:18px 30px;border-radius:14px;box-shadow:0 6px 0 var(--green-d),0 14px 30px rgba(20,122,75,.28);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 var(--green-d),0 10px 22px rgba(20,122,75,.28)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn small{font-weight:500;opacity:.9}
+.micro{font-size:.86rem;color:var(--ink-2);margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}
+.micro span::before{content:"✓ ";color:var(--green);font-weight:700}
+
+/* topo */
+.bar{background:var(--ink);color:#e9f5ee;text-align:center;font-size:.88rem;padding:10px 16px}
+.bar b{color:var(--gold)}
+header.hero{padding:64px 0 76px;background:radial-gradient(1200px 500px at 85% -10%,#e5f3ea 0,transparent 60%),var(--paper)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+.hero p.lead{font-size:1.18rem;margin:20px 0 30px;max-width:34em}
+.hero h1 em{font-style:normal;color:var(--green);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.05em;height:.22em;background:var(--gold);opacity:.45;z-index:-1;border-radius:4px}
+
+/* mockup planilha */
+.mock{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px -20px rgba(15,42,31,.25);padding:18px;transform:rotate(1.2deg)}
+.mock-top{display:flex;gap:6px;margin-bottom:12px}
+.mock-top i{width:10px;height:10px;border-radius:50%;background:#e1dccb}
+.mock h4{font-family:Fraunces,serif;font-size:1.05rem;margin-bottom:10px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:#f3f7f4;border-radius:10px;padding:10px}
+.kpi small{display:block;font-size:.7rem;color:var(--ink-2)}
+.kpi b{font-size:1rem}
+.kpi.neg b{color:var(--red)} .kpi.pos b{color:var(--green)}
+.rows{font-size:.8rem;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:1.6fr 1fr 1fr;padding:7px 2px;border-bottom:1px solid var(--line)}
+.row span:last-child{text-align:right}
+.tag{font-size:.68rem;font-weight:700;padding:2px 7px;border-radius:6px}
+.t1{background:#fde3dc;color:var(--red)} .t2{background:#fff1cc;color:#8a6100} .t3{background:var(--mint);color:var(--green)}
+.progress{margin-top:12px;font-size:.75rem;color:var(--ink-2)}
+.track{height:10px;background:#ece7d8;border-radius:99px;overflow:hidden;margin-top:5px}
+.fill{height:100%;width:38%;background:linear-gradient(90deg,var(--green),#33b072);border-radius:99px}
+
+/* dor */
+.pain{background:var(--ink);color:#e7f1eb}
+.pain h2{color:#fff}
+.pain p{color:#bcd2c5}
+.pain-list{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.pain-list div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:18px 18px 18px 50px;position:relative;color:#e7f1eb}
+.pain-list div::before{content:"✕";position:absolute;left:18px;top:17px;color:#ff8a73;font-weight:700}
+.turn{margin-top:36px;font-size:1.15rem;color:#fff}
+.turn b{color:var(--gold)}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.step .n{font-family:Fraunces,serif;font-size:2.6rem;color:var(--green);line-height:1}
+.step .when{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:10px 0 6px}
+.step p{font-size:.98rem;margin-top:8px}
+
+/* o que recebe */
+.get{background:#fffdf7;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.items{display:grid;gap:16px;margin-top:30px}
+.item{display:grid;grid-template-columns:60px 1fr;gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px}
+.ico{width:60px;height:60px;border-radius:14px;background:var(--mint);display:grid;place-items:center;font-size:1.7rem}
+.item p{font-size:.96rem;margin-top:4px}
+.val{font-size:.85rem;color:var(--ink-2);text-decoration:line-through;white-space:nowrap}
+
+/* para quem */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px}
+.box{border-radius:var(--radius);padding:28px;border:1px solid var(--line);background:var(--card)}
+.box ul{list-style:none;margin-top:14px;display:grid;gap:10px}
+.box li{padding-left:28px;position:relative;color:var(--ink-2)}
+.yes li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.no li::before{content:"–";position:absolute;left:4px;color:var(--red);font-weight:800}
+
+/* oferta */
+.offer{background:radial-gradient(900px 400px at 50% 0,#e2f2e8,transparent 70%),var(--paper)}
+.price-card{max-width:560px;margin:34px auto 0;background:var(--card);border:2px solid var(--green);border-radius:26px;padding:36px 32px;text-align:center;box-shadow:0 30px 60px -25px rgba(20,122,75,.35)}
+.price-card ul{list-style:none;text-align:left;margin:0 0 26px;display:grid;gap:10px}
+.price-card li{padding-left:28px;position:relative;color:var(--ink-2)}
+.price-card li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800}
+.from{color:var(--ink-2);font-size:.95rem}
+.from s{color:var(--red)}
+.price{font-family:Fraunces,serif;font-size:4.4rem;font-weight:800;line-height:1;margin:6px 0 4px;color:var(--ink)}
+.price sup{font-size:1.5rem;vertical-align:top;position:relative;top:.6em;margin-right:4px}
+.once{font-size:.9rem;color:var(--ink-2);margin-bottom:24px}
+.price-card .btn{width:100%}
+.pay{margin-top:16px;font-size:.84rem;color:var(--ink-2)}
+.compare{margin-top:18px;font-size:.95rem}
+
+/* garantia */
+.guarantee{display:grid;grid-template-columns:150px 1fr;gap:34px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:36px}
+.seal{width:150px;height:150px;border-radius:50%;background:var(--gold);display:grid;place-items:center;text-align:center;font-family:Fraunces,serif;font-weight:800;color:var(--ink);box-shadow:inset 0 0 0 6px #fff4d6,inset 0 0 0 8px var(--gold)}
+.seal b{display:block;font-size:2.8rem;line-height:1}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--green)}
+details[open] summary::after{content:"–"}
+details p{margin-top:10px;font-size:.98rem}
+
+.final{background:var(--ink);text-align:center;color:#fff}
+.final h2{color:#fff}
+.final p{color:#bcd2c5;max-width:36em;margin:0 auto 30px}
+footer{padding:36px 0 110px;font-size:.84rem;color:var(--ink-2);text-align:center}
+footer a{color:var(--green)}
+.disclaimer{max-width:760px;margin:14px auto 0;font-size:.78rem}
+
+/* cta fixo mobile */
+.sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,253,247,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:10px 16px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:20}
+.sticky b{font-family:Fraunces,serif;font-size:1.3rem}
+.sticky .btn{padding:13px 20px;font-size:.98rem;box-shadow:0 4px 0 var(--green-d)}
+
+@media (max-width:860px){
+  section{padding:64px 0}
+  .hero-grid,.two,.steps,.pain-list{grid-template-columns:1fr}
+  .mock{transform:none;max-width:460px;margin:0 auto}
+  .guarantee{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .item{grid-template-columns:48px 1fr}
+  .ico{width:48px;height:48px;font-size:1.3rem}
+  .val{grid-column:2}
+  .sticky{display:flex}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<div class="bar">Acesso imediato • Planilha + guia por <b>R$27</b> • Garantia incondicional de 7 dias</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Plano Dívida Zero 90 Dias</span>
+      <h1>Descubra para onde vai seu salário e monte seu plano para <em>sair do vermelho</em></h1>
+      <p class="lead">Uma planilha automática e um guia passo a passo que mostram, em uma tarde, quanto você deve, o que pagar primeiro e quanto separar por mês para quitar suas dívidas nos próximos 90 dias.</p>
+      <a class="btn" href="#oferta">Quero meu plano por R$27</a>
+      <div class="micro"><span>Funciona no Google Planilhas e no Excel</span><span>Não precisa saber de finanças</span></div>
+    </div>
+    <div class="mock" aria-label="Exemplo ilustrativo da planilha">
+      <div class="mock-top"><i></i><i></i><i></i></div>
+      <h4>Meu Plano Dívida Zero</h4>
+      <div class="kpis">
+        <div class="kpi"><small>Entrou no mês</small><b>R$ 3.200</b></div>
+        <div class="kpi neg"><small>Saiu no mês</small><b>R$ 3.540</b></div>
+        <div class="kpi pos"><small>Meta de sobra</small><b>R$ 450</b></div>
+      </div>
+      <div class="rows">
+        <div class="row"><b>Dívida</b><b>Prioridade</b><b style="text-align:right">Saldo</b></div>
+        <div class="row"><span>Cartão de crédito</span><span><i class="tag t1">1º atacar</i></span><span>R$ 2.180</span></div>
+        <div class="row"><span>Cheque especial</span><span><i class="tag t1">2º atacar</i></span><span>R$ 640</span></div>
+        <div class="row"><span>Empréstimo pessoal</span><span><i class="tag t2">Negociar</i></span><span>R$ 3.900</span></div>
+        <div class="row"><span>Conta de luz atrasada</span><span><i class="tag t3">Quitada ✓</i></span><span>R$ 0</span></div>
+      </div>
+      <div class="progress">Caminho até a dívida zero: semana 5 de 13<div class="track"><div class="fill"></div></div></div>
+    </div>
+  </div>
+</header>
+
+<section class="pain">
+  <div class="wrap narrow">
+    <h2>O salário cai e, poucos dias depois, já sumiu.</h2>
+    <p>Se você se reconhece em pelo menos uma destas frases, o problema não é falta de esforço. É falta de um plano que caiba na sua realidade.</p>
+    <div class="pain-list">
+      <div>Você paga o mínimo do cartão e a fatura nunca diminui.</div>
+      <div>Não sabe dizer quanto deve no total, somando tudo.</div>
+      <div>Evita abrir o aplicativo do banco porque dá ansiedade.</div>
+      <div>Já tentou planilha ou caderno e largou na segunda semana.</div>
+      <div>Recebe ligação de cobrança e não sabe o que responder.</div>
+      <div>Sente que trabalha o mês inteiro só para pagar juros.</div>
+    </div>
+    <p class="turn">A boa notícia: sair das dívidas é <b>matemática + ordem certa</b>. O Plano Dívida Zero faz a matemática por você e te diz a ordem.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="narrow">
+      <span class="eyebrow">Como funciona</span>
+      <h2>Três etapas, 90 dias, um plano que você entende</h2>
+      <p>Nada de teoria de investimento ou fórmula complicada. Você preenche seus números e a planilha monta o caminho.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><div class="when">Dias 1 a 7 • Raio-X</div><h3>Descubra para onde vai seu dinheiro</h3><p>Anote entradas, gastos e dívidas. A planilha soma tudo, mostra os vazamentos do mês e quanto você realmente deve.</p></div>
+      <div class="step"><div class="n">2</div><div class="when">Dias 8 a 30 • Estratégia</div><h3>Saiba o que pagar primeiro</h3><p>A planilha ordena suas dívidas pelo custo dos juros e calcula quanto separar por mês. Você para de apagar incêndio.</p></div>
+      <div class="step"><div class="n">3</div><div class="when">Dias 31 a 90 • Execução</div><h3>Acompanhe a dívida diminuir</h3><p>Atualize semana a semana e veja o saldo caindo no painel de progresso. Ver a evolução é o que mantém você no plano.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="get">
+  <div class="wrap narrow">
+    <span class="eyebrow">O que você recebe</span>
+    <h2>Tudo pronto para começar hoje</h2>
+    <div class="items">
+      <div class="item"><div class="ico">📊</div><div><h3>Planilha Dívida Zero automática</h3><p>Controle de gastos, mapa de dívidas, ordem de pagamento e painel de progresso. É só preencher os campos em branco.</p></div></div>
+      <div class="item"><div class="ico">📘</div><div><h3>Guia passo a passo de 90 dias</h3><p>O que fazer em cada semana, em linguagem simples, do raio-X das contas até a última parcela.</p></div></div>
+      <div class="item"><div class="ico">✂️</div><div><h3>Checklist de cortes rápidos</h3><p>Gastos que quase todo mundo esquece de revisar e que liberam dinheiro já no primeiro mês.</p></div></div>
+      <div class="item"><div class="ico">📱</div><div><h3>Acesso pelo celular ou computador</h3><p>Área de membros com acesso imediato após o pagamento. Funciona no Google Planilhas (grátis) e no Excel.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <span class="eyebrow">Para quem é</span>
+    <h2>Feito para quem quer resolver, não para quem quer enriquecer rápido</h2>
+    <div class="two">
+      <div class="box yes"><h3>É para você se…</h3><ul>
+        <li>Tem renda, mas o dinheiro não fecha o mês</li>
+        <li>Tem dívidas no cartão, cheque especial ou empréstimo</li>
+        <li>Quer um passo a passo prático, sem economês</li>
+        <li>Topa dedicar 15 minutos por semana ao seu plano</li>
+      </ul></div>
+      <div class="box no"><h3>Não é para você se…</h3><ul>
+        <li>Procura dinheiro fácil ou promessa de ficar rico</li>
+        <li>Quer que alguém pague suas dívidas por você</li>
+        <li>Não está disposto a olhar para os próprios números</li>
+        <li>Busca consultoria de investimentos</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="offer" id="oferta">
+  <div class="wrap">
+    <div class="narrow" style="margin:0 auto;text-align:center">
+      <span class="eyebrow">Oferta de lançamento</span>
+      <h2>Comece seu plano hoje por menos que uma pizza</h2>
+    </div>
+    <div class="price-card">
+      <ul>
+        <li>Planilha Dívida Zero automática</li>
+        <li>Guia passo a passo de 90 dias</li>
+        <li>Checklist de cortes rápidos</li>
+        <li>Acesso imediato pela área de membros</li>
+        <li>Garantia incondicional de 7 dias</li>
+      </ul>
+            <div class="price"><sup>R$</sup>27</div>
+      <div class="once">pagamento único • sem mensalidade</div>
+      <a class="btn" href="https://payfast.greenn.com.br/m7xq588/offer/NF1Mfx">Quero sair do vermelho</a>
+      <div class="pay">Pix ou cartão • Compra processada com segurança pela Greenn</div>
+      <p class="compare">Se o plano te ajudar a evitar <b>um único mês</b> de juros do cartão, ele já se pagou.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap narrow">
+    <div class="guarantee">
+      <div class="seal"><div><b>7</b>dias de<br>garantia</div></div>
+      <div>
+        <h2 style="font-size:1.9rem">Risco zero para você</h2>
+        <p>Acesse tudo, preencha a planilha, leia o guia. Se em até 7 dias achar que não é para você, peça o reembolso direto pela Greenn ou pelo e-mail de suporte e recebe 100% do valor de volta. Sem perguntas e sem burocracia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap narrow">
+    <span class="eyebrow">Dúvidas frequentes</span>
+    <h2>Perguntas que todo mundo faz</h2>
+    <details><summary>Preciso saber mexer em planilha?</summary><p>Não. Você só preenche os campos em branco com seus valores. As fórmulas já estão prontas e o guia mostra cada passo.</p></details>
+    <details><summary>Funciona no celular?</summary><p>Sim. Pelo aplicativo gratuito do Google Planilhas você preenche e acompanha tudo pelo celular. No computador funciona também no Excel.</p></details>
+    <details><summary>Em 90 dias eu vou quitar todas as minhas dívidas?</summary><p>Depende do tamanho das suas dívidas e da sua renda, e ninguém sério pode prometer isso. O que o plano garante é que em 90 dias você vai saber exatamente quanto deve, o que pagar primeiro e quanto falta, com um caminho claro até a dívida zero.</p></details>
+    <details><summary>Como recebo o acesso?</summary><p>Logo após a confirmação do pagamento você recebe por e-mail o acesso à área de membros. No Pix a confirmação costuma ser imediata.</p></details>
+    <details><summary>É assinatura? Vou ser cobrado de novo?</summary><p>Não. É pagamento único de R$27. O acesso é seu.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia incondicional. Pede o reembolso e recebe o valor integral de volta.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap narrow">
+    <h2>Daqui a 90 dias você vai estar em algum lugar. Que seja com um plano.</h2>
+    <p>O próximo salário vai cair de qualquer jeito. A diferença é se ele vai sumir de novo ou se vai ter destino certo.</p>
+    <a class="btn" href="#oferta">Quero meu plano por R$27</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Plano Dívida Zero 90 Dias • Suporte: <a href="mailto:suporte@allanribeiro.com">suporte@allanribeiro.com</a></p>
+    <p class="disclaimer">Este material é educativo e não constitui consultoria financeira individual. Os resultados dependem da sua renda, das suas dívidas e da aplicação do método. Os valores da planilha exibidos nesta página são ilustrativos. Este site não é afiliado ao Facebook, Instagram ou Meta.</p>
+    <p class="disclaimer">© 2026 allanribeiro.com</p>
+  </div>
+</footer>
+
+<div class="sticky"><div><small style="display:block;font-size:.75rem;color:var(--ink-2)">Planilha + guia</small><b>R$27</b></div><a class="btn" href="#oferta">Quero meu plano</a></div>
+
+</body>
+</html>
